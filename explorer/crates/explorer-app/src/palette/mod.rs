@@ -9,7 +9,8 @@ pub const FRAMEWORKS: [&str; 10] = [
     "zgui", "gpui-kit", "freya", "vizia", "floem", "iced", "egui", "dioxus", "lorelei", "tauri",
 ];
 /// Editions and their framework.
-pub const EDITIONS: [(&str, &str); 5] = [
+pub const EDITIONS: [(&str, &str); 6] = [
+    ("zgui-compositor", "zgui"),
     ("gpui-kit-tuned", "gpui-kit"),
     ("gpui-kit-fast", "gpui-kit"),
     ("iced-tuned", "iced"),

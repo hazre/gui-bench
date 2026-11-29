@@ -1,0 +1,18 @@
+[package]
+name = "zgui-compositor-bench"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+# The zgui app on the local zgui-compositor worktree (iceblink renderer): the same sources (`src`
+# links to `../zgui/src`). A local comparison, not part of the published matrix.
+[workspace]
+
+[dependencies]
+zgui = { path = "../../../zgui-compositor/crates/zgui" }
+zgui-ui = { path = "../../../zgui-compositor/crates/zgui-ui" }
+zgui-ui-tokens = { path = "../../../zgui-compositor/crates/zgui-ui-tokens" }
+
+[profile.release]
+debug = 1

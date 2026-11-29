@@ -172,8 +172,13 @@ impl Index {
         let versions = self.frameworks.iter().filter_map(|name| {
             let fw = Framework::by_name(name)?;
             let (version, mut source) = fw.version(&root)?;
+            let checkout = if fw.app == "zgui-compositor" {
+                "../zgui-compositor"
+            } else {
+                "../zgui"
+            };
             if source == "local checkout"
-                && let Some(rev) = revision(&root.join("../zgui"))
+                && let Some(rev) = revision(&root.join(checkout))
             {
                 source = format!("local checkout @ {rev}");
             }
@@ -211,6 +216,8 @@ fn revisions() -> Value {
         "gui-bench": revision(&root),
         "fakeland": revision(&root.join("../fakeland")),
         "zgui": revision(&root.join("../zgui")),
+        "zgui-compositor": revision(&root.join("../zgui-compositor")),
+        "iceblink": revision(&root.join("../iceblink")),
     })
 }
 

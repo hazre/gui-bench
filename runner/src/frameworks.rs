@@ -120,6 +120,17 @@ pub const ALL: &[Framework] = &[
         full: true,
         flags: NO_FLAGS,
     },
+    // Local comparison: the zgui app on the `../zgui-compositor` worktree.
+    Framework {
+        name: "zgui-compositor",
+        app: "zgui-compositor",
+        package: "zgui",
+        build: "",
+        marks: false,
+        default: false,
+        full: false,
+        flags: NO_FLAGS,
+    },
     Framework {
         name: "gpui-kit",
         app: "gpui-kit",

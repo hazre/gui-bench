@@ -68,7 +68,7 @@ PASTELS = [p for p, _, _ in HUES]
 INKS = [i for _, i, _ in HUES]
 # An edition of a framework (another build of the same app) takes its framework's hue, one step
 # deeper, and sorts right after it.
-EDITIONS = {"zgui-orig": "zgui", "gpui-kit-tuned": "gpui-kit",
+EDITIONS = {"zgui-orig": "zgui", "zgui-compositor": "zgui", "gpui-kit-tuned": "gpui-kit",
             "gpui-kit-fast": "gpui-kit", "iced-tuned": "iced", "freya-056a5b4": "freya",
             "dioxus-skia": "dioxus"}
 MIB = 1024.0 * 1024.0
