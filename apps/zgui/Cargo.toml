@@ -9,14 +9,9 @@ publish = false
 [workspace]
 
 [dependencies]
-zgui = { git = "https://github.com/zortax/zgui", branch = "feat/fakeland-marks", features = ["fakeland-marks"] }
-zgui-ui = { git = "https://github.com/zortax/zgui", branch = "feat/fakeland-marks" }
-zgui-ui-tokens = { git = "https://github.com/zortax/zgui", branch = "feat/fakeland-marks" }
+zgui = { git = "https://github.com/zortax/zgui", branch = "main" }
+zgui-ui = { git = "https://github.com/zortax/zgui", branch = "main" }
+zgui-ui-tokens = { git = "https://github.com/zortax/zgui", branch = "main" }
 
 [profile.release]
 debug = 1
-
-# The zgui branch reaches fakeland-marks through a path beside its checkout, which a git checkout
-# lacks; this takes it from the fakeland repository instead.
-[patch."https://github.com/zortax/zgui"]
-fakeland-marks = { git = "https://github.com/zortax/fakeland", branch = "main" }

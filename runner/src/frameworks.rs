@@ -5,9 +5,9 @@
 //! build of the same sources. `gpui-kit-tuned` and `iced-tuned` build their app with the `tuned`
 //! feature into `target/tuned`: the app then opts into the caching that the framework offers
 //! (`cached` views, `lazy` widgets), which the plain build leaves out. `dioxus-skia` builds
-//! `apps/dioxus` with the `skia` feature into `target/skia`; `gpui-kit-fast` and `freya-056a5b4` need dependency versions that cannot share
-//! a lock file with their framework, so each is its own app directory whose `src` links to the
-//! framework's sources.
+//! `apps/dioxus` with the `skia` feature into `target/skia`; `gpui-kit-fast` needs dependency
+//! versions that cannot share a lock file with its framework, so it is its own app directory whose
+//! `src` links to the framework's sources.
 
 use std::path::{Path, PathBuf};
 
@@ -115,7 +115,7 @@ pub const ALL: &[Framework] = &[
         app: "zgui",
         package: "zgui",
         build: "",
-        marks: true,
+        marks: false,
         default: true,
         full: true,
         flags: NO_FLAGS,
@@ -157,16 +157,6 @@ pub const ALL: &[Framework] = &[
         build: "",
         marks: false,
         default: true,
-        full: true,
-        flags: FREYA,
-    },
-    Framework {
-        name: "freya-056a5b4",
-        app: "freya-056a5b4",
-        package: "freya",
-        build: "",
-        marks: false,
-        default: false,
         full: true,
         flags: FREYA,
     },

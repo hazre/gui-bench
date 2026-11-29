@@ -657,6 +657,7 @@ dependencies = [
 [[package]]
 name = "fakeland"
 version = "0.1.0"
+source = "git+https://github.com/zortax/fakeland?branch=main#e374fc0ad1190f081cddf498bbe8fe96fdb94902"
 dependencies = [
  "base64",
  "fakeland-a11y",
@@ -682,6 +683,7 @@ dependencies = [
 [[package]]
 name = "fakeland-a11y"
 version = "0.1.0"
+source = "git+https://github.com/zortax/fakeland?branch=main#e374fc0ad1190f081cddf498bbe8fe96fdb94902"
 dependencies = [
  "atspi",
  "fakeland-types",
@@ -696,6 +698,7 @@ dependencies = [
 [[package]]
 name = "fakeland-bench"
 version = "0.1.0"
+source = "git+https://github.com/zortax/fakeland?branch=main#e374fc0ad1190f081cddf498bbe8fe96fdb94902"
 dependencies = [
  "fakeland",
  "fakeland-scenario",
@@ -712,6 +715,7 @@ dependencies = [
 [[package]]
 name = "fakeland-protocol"
 version = "0.1.0"
+source = "git+https://github.com/zortax/fakeland?branch=main#e374fc0ad1190f081cddf498bbe8fe96fdb94902"
 dependencies = [
  "fakeland-types",
  "thiserror 2.0.21",
@@ -723,6 +727,7 @@ dependencies = [
 [[package]]
 name = "fakeland-scenario"
 version = "0.1.0"
+source = "git+https://github.com/zortax/fakeland?branch=main#e374fc0ad1190f081cddf498bbe8fe96fdb94902"
 dependencies = [
  "fakeland-timing",
  "fakeland-types",
@@ -736,6 +741,7 @@ dependencies = [
 [[package]]
 name = "fakeland-timing"
 version = "0.1.0"
+source = "git+https://github.com/zortax/fakeland?branch=main#e374fc0ad1190f081cddf498bbe8fe96fdb94902"
 dependencies = [
  "fakeland-types",
  "schemars",
@@ -746,6 +752,7 @@ dependencies = [
 [[package]]
 name = "fakeland-trace"
 version = "0.1.0"
+source = "git+https://github.com/zortax/fakeland?branch=main#e374fc0ad1190f081cddf498bbe8fe96fdb94902"
 dependencies = [
  "fakeland-types",
  "rand 0.10.3",
@@ -757,6 +764,7 @@ dependencies = [
 [[package]]
 name = "fakeland-types"
 version = "0.1.0"
+source = "git+https://github.com/zortax/fakeland?branch=main#e374fc0ad1190f081cddf498bbe8fe96fdb94902"
 dependencies = [
  "rustix 1.1.6",
  "schemars",
@@ -767,6 +775,7 @@ dependencies = [
 [[package]]
 name = "fakeland-vision"
 version = "0.1.0"
+source = "git+https://github.com/zortax/fakeland?branch=main#e374fc0ad1190f081cddf498bbe8fe96fdb94902"
 dependencies = [
  "fakeland-types",
  "png",

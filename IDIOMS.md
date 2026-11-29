@@ -60,6 +60,7 @@ Flagged parts carry their name in `run.json`.
 | dioxus | virtual list | `list` | Dioxus has none. `onscroll` gives the viewport; the component renders the visible rows and 8 more on each side between two spacers. |
 | dioxus | switch, menu | – | Written as on the web: a `button role=switch`, and a conditionally rendered absolute box for the menu. |
 | dioxus | placeholder | – | Blitz does not paint `placeholder`. A span over the input shows it. |
+| dioxus | root height | – | At 0.8.0-alpha.4 `height: 100%` on `html`, `body` and `#main` no longer gives the root the window height. The root takes `100vh`. |
 | lorelei | switch, checkbox | `switch` | Lorelei has no component library. A switch is a track with a knob, a checkbox a box with a mark, each a row of boxes with a click route. |
 | lorelei | menu | `menu` | Lorelei has no menu or popover. The menu is a box of items at an absolute spot under the button, the last child of the window. |
 | lorelei | spinner, live timer | `spinner` | The application surface (`bough::prelude`) has no timer, no rotation and no repeating animation. The app takes the frame callback of the host (`Run::linked`): while live is on, every refresh runs one turn that sets the tick and the angle from the time. The square is an inline SVG that the scene-level `svg_image` turns. |
@@ -81,8 +82,11 @@ Flagged parts carry their name in `run.json`.
 
 ## Known defects that the apps do not work around
 
-- **Dioxus Native, vello-hybrid:** a CSS animation starts only after an input
+- **Dioxus Native, vello-gpu:** a CSS animation starts only after an input
   asks for a redraw. The live switch click is such an input.
+- **Dioxus Native, Skia:** at 0.8.0-alpha.4 the app was seen to panic while the
+  window resizes, in 2 of 5 test cells (`anyrender_skia` 0.13.1, `opengl.rs:230`, an EGL
+  out-of-memory error). The resize measurements of such a cell fail.
 - **Tauri:** WebKit caps the height of an element at 33,554,432 px, so of
   1,000,000 rows of 52 px only the first 645,000 can be reached.
 - **Vizia:** the first frame of the window is empty; the content follows in a

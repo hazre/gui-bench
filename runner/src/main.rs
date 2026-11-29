@@ -40,7 +40,7 @@ struct Args {
     #[arg(long, value_delimiter = ',', default_value = "app,list")]
     scenarios: Vec<String>,
     /// The frameworks, comma separated. The default leaves out the editions that compare
-    /// versions or renderers of a framework: gpui-kit-fast, freya-056a5b4, dioxus-skia. Lorelei
+    /// versions or renderers of a framework: gpui-kit-fast, dioxus-skia. Lorelei
     /// runs only by name.
     #[arg(long, value_delimiter = ',')]
     frameworks: Vec<String>,

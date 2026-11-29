@@ -8,9 +8,9 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@tanstack/solid-virtual": "^3.13.53",
-    "@tauri-apps/api": "^2.12.4",
-    "solid-js": "^1.9.19"
+    "@tanstack/solid-virtual": "^3.13.55",
+    "@tauri-apps/api": "^2.13.0",
+    "solid-js": "^1.9.20"
   },
   "devDependencies": {
     "typescript": "^7.0.2",

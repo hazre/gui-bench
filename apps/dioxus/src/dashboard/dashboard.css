@@ -27,10 +27,12 @@ input {
     margin: 0;
 }
 
+/* `100vh`, here and on `.list`: at dioxus-native 0.8.0-alpha.4 the `100%` chain above does not reach
+   the window height. */
 .dash {
     display: flex;
     width: 100%;
-    height: 100%;
+    height: 100vh;
 }
 
 /* ---- Sidebar ---- */
@@ -830,7 +832,7 @@ input {
     display: flex;
     flex-direction: column;
     width: 100%;
-    height: 100%;
+    height: 100vh;
     background-color: #ffffff;
 }
 

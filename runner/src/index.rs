@@ -173,7 +173,7 @@ impl Index {
             let fw = Framework::by_name(name)?;
             let (version, mut source) = fw.version(&root)?;
             if source == "local checkout"
-                && let Some(rev) = revision(&root.join("../zgui-fakeland-marks"))
+                && let Some(rev) = revision(&root.join("../zgui"))
             {
                 source = format!("local checkout @ {rev}");
             }
@@ -210,7 +210,7 @@ fn revisions() -> Value {
     json!({
         "gui-bench": revision(&root),
         "fakeland": revision(&root.join("../fakeland")),
-        "zgui": revision(&root.join("../zgui-fakeland-marks")),
+        "zgui": revision(&root.join("../zgui")),
     })
 }
 

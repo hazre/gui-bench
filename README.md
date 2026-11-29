@@ -58,16 +58,16 @@ To keep a run short:
 
 | Name | Stack | Renderer |
 |---|---|---|
-| zgui | zgui, branch `feat/fakeland-marks` | wgpu |
-| gpui-kit | gpui-kit 0.9.1 (GPUI, gpui-component) | wgpu |
-| freya | freya 0.5.1 | Skia, Vulkan |
+| zgui | zgui, branch `main` | wgpu |
+| gpui-kit | gpui-kit 0.11.0 (GPUI, gpui-component) | wgpu |
+| freya | freya 0.6.0-alpha.2 | Skia, Vulkan |
 | vizia | vizia 0.4.0 | Skia, OpenGL |
 | floem | floem at `1351ffb` | vger, wgpu |
 | iced | iced 0.14.0 | wgpu |
 | egui | eframe 0.37.0 | wgpu |
-| dioxus | dioxus-native 0.8.0-alpha.3 (Blitz) | vello-hybrid, wgpu |
+| dioxus | dioxus-native 0.8.0-alpha.4 (Blitz) | vello-gpu, wgpu |
 | lorelei | lorelei at `17635c1` (its crates are still named `bough`) | CPU, `wl_shm` buffers |
-| tauri | Tauri 2.12.5 with SolidJS 1.9.19, as the web-stack reference | WebKitGTK 2.52 |
+| tauri | Tauri 2.13.0 with SolidJS 1.9.20, as the web-stack reference | WebKitGTK 2.52 |
 
 Editions are other builds of an app:
 
@@ -75,11 +75,10 @@ Editions are other builds of an app:
 |---|---|
 | gpui-kit-tuned | views embedded with `cached` |
 | iced-tuned | rows and cards wrapped in `lazy` |
-| gpui-kit-fast | GPUI Fast 0.1.14 |
-| freya-056a5b4 | freya 0.6.0-alpha.1 at `056a5b4` |
+| gpui-kit-fast | GPUI Fast 0.1.19 |
 | dioxus-skia | Skia renderer |
 
-The tuned editions run by default; the last three run by name or with
+The tuned editions run by default; the last two run by name or with
 `just full`. Lorelei is not yet a complete framework and runs only by name
 (`--frameworks lorelei`). `run.json` records the exact version and git revision of every
 framework.
