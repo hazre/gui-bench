@@ -1,6 +1,6 @@
 """What a fling looks like frame by frame: one strip per framework at the largest app size that
 every framework ran. Every frame is a bar as long as it stayed on screen; a frame that stayed
-longer than one refresh is dark.
+longer than one refresh while the input arrived is dark.
 
 Usage: python3 plots/timelines.py [run dir]
 """
@@ -16,14 +16,15 @@ REPORT = "scroll-fling"
 
 def frames(cell):
     """Returns the frames of the first measured fling of a cell: (start ms, length ms, refreshes
-    missed)."""
+    missed while the input arrived)."""
     sec = c.section(cell.report(REPORT), "scroll_smoothness")
     if not sec or not sec["iterations"]:
         return []
     steps = sec["iterations"][0]["report"].get("steps", [])
     out, at = [], 0.0
     for step in steps:
-        out.append((at, step["interval_ms"], step.get("vblanks_missed", 0)))
+        missed = step.get("vblanks_missed", 0) if step.get("active") else 0
+        out.append((at, step["interval_ms"], missed))
         at += step["interval_ms"]
     return out
 

@@ -53,8 +53,7 @@ def plot(run):
     for (slow, missed), (name, title) in zip(axes, c.PACED):
         c.style(slow, f"{title}: slowest frames", "ms",
                 note="99th percentile of the time between two frames")
-        top = lines(slow, run, lambda cell: c.spread(cell.report(name), "frame_pacing",
-                                                     "interval_p99"), sizes,
+        top = lines(slow, run, lambda cell: c.interval_p99(cell.report(name)), sizes,
                     c.PARTS.get(name))
         c.log_values(slow)
         slow.set_ylim(frame * 0.6, max(top, frame * 4) * 1.5)

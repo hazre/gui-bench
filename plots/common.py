@@ -68,8 +68,9 @@ PASTELS = [p for p, _, _ in HUES]
 INKS = [i for _, i, _ in HUES]
 # An edition of a framework (another build of the same app) takes its framework's hue, one step
 # deeper, and sorts right after it.
-EDITIONS = {"gpui-kit-tuned": "gpui-kit", "gpui-kit-fast": "gpui-kit", "iced-tuned": "iced",
-            "freya-056a5b4": "freya", "dioxus-skia": "dioxus"}
+EDITIONS = {"zgui-orig": "zgui", "gpui-kit-tuned": "gpui-kit",
+            "gpui-kit-fast": "gpui-kit", "iced-tuned": "iced", "freya-056a5b4": "freya",
+            "dioxus-skia": "dioxus"}
 MIB = 1024.0 * 1024.0
 # The frame budgets in milliseconds: one refresh at 144 Hz and at 60 Hz.
 BUDGETS = [(144, 1000.0 / 144.0), (60, 1000.0 / 60.0)]
@@ -284,16 +285,42 @@ def timeouts(report):
     return metric(report, "latency", "timeouts") or 0.0
 
 
+def fling_steps(report):
+    """Returns, per iteration of a fling, its frames while the input arrived: the scroll
+    smoothness steps from the first sent input to the last commit that consumed one. The motion
+    after the input is the app's own momentum, which the scroll measurement leaves out as well."""
+    sec = section(report, "scroll_smoothness")
+    return [[s for s in it["report"].get("steps", []) if s.get("active")]
+            for it in (sec["iterations"] if sec else [])]
+
+
 def missed_shares(report):
     """Returns, per iteration of a pacing measurement, the share of its refreshes that showed no
-    new frame: the missed refreshes over the missed and the presented ones."""
-    sec = section(report, "frame_pacing")
+    new frame: the missed refreshes over the missed and the presented ones. A fling counts only
+    the refreshes while its input arrived."""
     shares = []
+    if report and report.get("preset") == "fling":
+        for steps in fling_steps(report):
+            missed = sum(s.get("vblanks_missed", 0) for s in steps)
+            if missed + len(steps) > 0:
+                shares.append(missed / (missed + len(steps)))
+        return shares
+    sec = section(report, "frame_pacing")
     for it in sec["iterations"] if sec else []:
         missed, shown = it["report"].get("missed_vblanks"), it["report"].get("presented")
         if missed is not None and shown is not None and missed + shown > 0:
             shares.append(missed / (missed + shown))
     return shares
+
+
+def interval_p99(report):
+    """Returns (median, low, high) over the iterations of the 99th percentile of the time between
+    two frames, or None. A fling counts only its frames while the input arrived."""
+    if report and report.get("preset") == "fling":
+        values = [percentile([s["interval_ms"] for s in steps], 0.99)
+                  for steps in fling_steps(report) if steps]
+        return (percentile(values, 0.5), min(values), max(values)) if values else None
+    return spread(report, "frame_pacing", "interval_p99")
 
 
 def missed_share(report):

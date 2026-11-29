@@ -22,7 +22,7 @@ def plot(run):
         ("Sort the data", "ms from the click to the finished frame",
          lambda cell: c.median_ci(c.response_samples(cell.report("click-sort"))), "{:.1f}"),
         ("Fling: slowest frames", "ms, 99th percentile between two frames",
-         lambda cell: c.spread(cell.report("scroll-fling"), "frame_pacing", "interval_p99"),
+         lambda cell: c.interval_p99(cell.report("scroll-fling")),
          "{:.1f}"),
         ("Fling: refreshes without a new frame", "% of the refreshes of the fling",
          lambda cell: smoothness.shares(cell.report("scroll-fling")), "{:.1f}"),

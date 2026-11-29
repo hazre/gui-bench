@@ -97,7 +97,7 @@ pub fn measure(
 }
 
 /// Runs a pacing measurement and notes in the cell when it misses more than `MISSED_SHARE` of the
-/// refreshes of its `seconds`.
+/// refreshes of its `seconds`. A fling counts only the refreshes while its input arrives.
 pub fn measure_pacing(
     run: &CellRun,
     name: &str,
@@ -106,7 +106,14 @@ pub fn measure_pacing(
     seconds: f64,
 ) -> anyhow::Result<()> {
     let report = measure(run, name, preset, params)?;
-    if let Some(missed) = metric(&report, "frame_pacing", "missed_vblanks")
+    // A fling counts its misses while the input arrives, as the scroll's pacing does. The
+    // motion after it is the app's own momentum.
+    let section = if preset == "fling" {
+        "scroll_smoothness"
+    } else {
+        "frame_pacing"
+    };
+    if let Some(missed) = metric(&report, section, "missed_vblanks")
         && missed > MISSED_SHARE * seconds * run.cell.hz
     {
         run.missed.set(true);
