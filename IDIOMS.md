@@ -84,9 +84,10 @@ Flagged parts carry their name in `run.json`.
 
 - **Dioxus Native, vello-gpu:** a CSS animation starts only after an input
   asks for a redraw. The live switch click is such an input.
-- **Dioxus Native, Skia:** at 0.8.0-alpha.4 the app was seen to panic while the
-  window resizes, in 2 of 5 test cells (`anyrender_skia` 0.13.1, `opengl.rs:230`, an EGL
-  out-of-memory error). The resize measurements of such a cell fail.
+- **Dioxus Native with Skia, and Vizia:** the two OpenGL apps were seen to
+  panic while the window resizes, with an EGL out-of-memory error on the
+  buffer swap (`anyrender_skia` 0.13.1, `vizia_winit` 0.4.0), mostly at the
+  smallest size. The resize measurements of such a cell fail.
 - **Tauri:** WebKit caps the height of an element at 33,554,432 px, so of
   1,000,000 rows of 52 px only the first 645,000 can be reached.
 - **Vizia:** the first frame of the window is empty; the content follows in a
