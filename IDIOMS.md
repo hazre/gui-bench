@@ -57,6 +57,7 @@ Flagged parts carry their name in `run.json`.
 | vizia | line height | – | No `line-height` property. Message lines take the font's height, about 19 px. |
 | floem | menu | `menu` | Floem has no styleable menu. The app adds a stack of items with `add_overlay` under the button, as Floem's `Dropdown` does; the declarative `Overlay` view keeps the window from settling at the pinned revision. |
 | floem | spinner | `spinner` | A repeating keyframe animation stops after one pass at the pinned revision. The app turns an angle signal from `exec_after_animation_frame` and paints the square on a `canvas`, since vger draws a rotated rounded rect as its bounding box. |
+| blinc | switch | `switch` | The switch is `blinc_cn::switch` (44x24 at `md`, themed by `CN_STYLES`); the layout crate's `toggle` is a labelled on/off control, not a moving switch. The app builds the spec's 40x22 track and knob. |
 | dioxus | virtual list | `list` | Dioxus has none. `onscroll` gives the viewport; the component renders the visible rows and 8 more on each side between two spacers. |
 | dioxus | switch, menu | – | Written as on the web: a `button role=switch`, and a conditionally rendered absolute box for the menu. |
 | dioxus | placeholder | – | Blitz does not paint `placeholder`. A span over the input shows it. |
@@ -79,6 +80,26 @@ Flagged parts carry their name in `run.json`.
 | tauri | window | – | No decorations, so the page starts at the top of the window. |
 | tauri | renderer | `renderer` | The app sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` unless the environment sets it. With the DMA-BUF renderer, WebKitGTK on Wayland with the NVIDIA driver presents 60 frames per second on a 144 Hz output; turning it off there is common practice for Tauri apps. This host is that worst case for Tauri: other platforms need no such switch. |
 | zgui | – | – | None. |
+
+## Known defects that the apps work around
+
+- **Blinc, page and list rebuilds:** `Signal::set_rebuild` does not run the
+  app's UI closure again while the Wayland keep-alive is off: the title of the
+  page and the active nav item follow their bindings, but the content keeps the
+  old page. The app makes the page and the list one-item `for_each` regions
+  keyed by the nav item and by the sort generation — the reactive pattern the
+  book teaches for structural changes.
+- **Blinc, tick callback:** a registered tick callback counts as an active
+  animation in the scheduler, so one that is always registered keeps the window
+  painting and it never settles (the click into the search and the scroll back
+  to the top time out). The live tick exists only while the live switch is on.
+- **Blinc, keep-alive:** an idle Wayland window presents at the refresh rate by
+  default (`project-blinc/Blinc#75`, the proposal to turn it off is #77). The
+  runner launches the app with the framework's `BLINC_KEEP_ALIVE=0`.
+- **Blinc 0.6.0:** the crates.io tag predates the swapchain fix
+  (`project-blinc/Blinc#76`): a skipped frame kept its image and the next
+  acquire stalled for wgpu's 1 s timeout. The app pins the revision after the
+  fix, `d47854e`.
 
 ## Known defects that the apps do not work around
 

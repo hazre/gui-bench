@@ -107,6 +107,10 @@ const DIOXUS: &[(&str, &str)] = &[(
     "list",
     "no virtual list: the app renders the rows of the viewport from the scroll offset",
 )];
+const BLINC: &[(&str, &str)] = &[(
+    "menu",
+    "no anchored menu: the app places a box of items at the spot under the button",
+)];
 
 /// Every known framework and edition.
 pub const ALL: &[Framework] = &[
@@ -242,6 +246,16 @@ pub const ALL: &[Framework] = &[
         flags: DIOXUS,
     },
     Framework {
+        name: "blinc",
+        app: "blinc",
+        package: "blinc_app",
+        build: "",
+        marks: false,
+        default: true,
+        full: true,
+        flags: BLINC,
+    },
+    Framework {
         name: "lorelei",
         app: "lorelei",
         package: "bough",
@@ -312,6 +326,19 @@ impl Framework {
             }
         };
         Some((field("version")?, source))
+    }
+
+    /// The environment the app needs beyond the session's.
+    ///
+    /// Blinc keeps an idle Wayland window presenting at the refresh rate
+    /// (project-blinc/Blinc#75, #77 unmerged), which never settles and so
+    /// never reaches the measurements; its documented `BLINC_KEEP_ALIVE=0`
+    /// switches the keep-alive off.
+    pub fn env(&self) -> &'static [(&'static str, &'static str)] {
+        match self.name {
+            "blinc" => &[("BLINC_KEEP_ALIVE", "0")],
+            _ => &[],
+        }
     }
 
     /// Returns the binary name of the app, `<app>-bench`.

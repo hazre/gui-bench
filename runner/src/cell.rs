@@ -214,9 +214,11 @@ fn start(
         .sampling(SamplingConfig::every(SAMPLE_INTERVAL))
         .start()
         .context("start the session")?;
-    let app = session
-        .blocking_launch(LaunchSpec::new(binary.to_string_lossy()).args(args.iter().cloned()))
-        .context("launch the app")?;
+    let mut spec = LaunchSpec::new(binary.to_string_lossy()).args(args.iter().cloned());
+    for (key, value) in fw.env() {
+        spec = spec.env(*key, *value);
+    }
+    let app = session.blocking_launch(spec).context("launch the app")?;
     let window = app
         .blocking_wait_window(Nanos::from_secs(120))
         .with_context(|| format!("no window: {}", app.stderr()))?;

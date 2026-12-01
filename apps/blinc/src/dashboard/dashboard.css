@@ -1,0 +1,96 @@
+/* The look of both scenarios: the colors, corners and shadows of `apps/shared/dashboard.rs`.
+   Sizes and positions are set by the builders; this sheet paints. */
+
+.page { background: #f3f4f6; }
+.content { background: #f3f4f6; }
+.card { background: #ffffff; border-radius: 12px; box-shadow: 0 4px 12px rgba(17, 24, 39, 0.10); }
+
+/* ---- sidebar ---------------------------------------------------------------------------- */
+
+.sidebar { background: #111827; }
+.logo { background: #6366f1; }
+.brand-name { color: #ffffff; }
+.nav { border-radius: 8px; }
+.nav:hover { background: #374151; }
+.nav.nav-active { background: #1f2937; }
+.nav-label { color: #d1d5db; }
+.nav.nav-active .nav-label { color: #ffffff; }
+.nav-icon { background: #4b5563; }
+.nav.nav-active .nav-icon { background: #818cf8; }
+.badge { background: #ef4444; }
+.badge-text { color: #ffffff; }
+.side-rule { background: #1f2937; }
+.side-avatar { background: #f59e0b; }
+.avatar { background: #f59e0b; }
+.avatar-text { color: #ffffff; }
+.side-user-name { color: #ffffff; }
+.side-user-role { color: #9ca3af; }
+
+/* ---- top bar ---------------------------------------------------------------------------- */
+
+.topbar { background: #ffffff; border-bottom: 1px solid #e5e7eb; }
+.topbar-title { color: #111827; }
+.search { background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; }
+.btn-primary { background: #4f46e5; }
+.btn-primary-text { color: #ffffff; }
+.btn-secondary { background: #ffffff; border: 1px solid #d1d5db; }
+.btn-secondary-text { color: #111827; }
+.menu { display: none; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 4px 12px rgba(17, 24, 39, 0.10); }
+.menu.menu-open { display: flex; }
+.menu-item:hover { background: #f3f4f6; }
+.spinner { background: #4f46e5; display: none; }
+.spinner.spinner-on { display: flex; animation: spin 1s linear infinite; }
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ---- metric cards ----------------------------------------------------------------------- */
+
+.value { color: #111827; }
+.muted { color: #6b7280; }
+.white { color: #ffffff; }
+.pill-up { background: #dcfce7; }
+.pill-up-text { color: #166534; }
+.pill-down { background: #fee2e2; }
+.pill-down-text { color: #991b1b; }
+.spark { background: #c7d2fe; }
+
+/* ---- chart ------------------------------------------------------------------------------ */
+
+.card-title { color: #111827; }
+.segment-track { background: #f3f4f6; }
+.segment { background: transparent; }
+.segment-text { color: #6b7280; }
+.segment.segment-on { background: #ffffff; box-shadow: 0 1px 3px rgba(17, 24, 39, 0.25); }
+.segment.segment-on .segment-text { color: #111827; }
+.grid-line { background: #eef0f3; }
+.bar { background: #6366f1; border-radius: 4px; }
+.bar-prev { background: #c7d2fe; border-radius: 4px; }
+.bar-hidden { display: none; }
+
+/* ---- filter card ------------------------------------------------------------------------ */
+
+.filter-check { background: #ffffff; border-color: #d1d5db; border-radius: 4px; }
+.filter-check:checked { background: #4f46e5; border-color: #4f46e5; }
+
+/* ---- orders ----------------------------------------------------------------------------- */
+
+.header { background: #f9fafb; border-bottom: 1px solid #e5e7eb; border-radius: 12px 12px 0 0; }
+.header-list { background: #f9fafb; border-bottom: 1px solid #e5e7eb; }
+.header-text { color: #6b7280; text-transform: uppercase; }
+.header-text-on { color: #4f46e5; }
+.row { background: #ffffff; border-bottom: 1px solid #f3f4f6; }
+.row:hover { background: #eef2ff; }
+.row-text { color: #111827; }
+.row-muted { color: #6b7280; }
+.row-strong { color: #111827; }
+.track { background: #e5e7eb; }
+.fill { background: #4f46e5; }
+
+/* ---- switch (built by hand: blinc_cn's switch is 44x24) ---------------------------------- */
+
+.switch { background: #d1d5db; }
+.switch.switch-on { background: #4f46e5; }
+.knob { background: #ffffff; box-shadow: 0 1px 3px rgba(17, 24, 39, 0.25); }
+.knob.knob-on { left: 20px; }

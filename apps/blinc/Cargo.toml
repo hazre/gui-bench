@@ -1,0 +1,21 @@
+[package]
+name = "blinc-bench"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+# Its own workspace, so the Blinc stack resolves apart from every other app.
+[workspace]
+
+[dependencies]
+# Blinc main after 0.6.0: the crates.io 0.6.0 tag predates the swapchain fix
+# (project-blinc/Blinc#76), which held a skipped frame's image and stalled the
+# loop for wgpu's 1 s acquire timeout on Wayland.
+blinc_app = { git = "https://github.com/project-blinc/Blinc", rev = "d47854e69a55a0ebba7663dae29012a3511d28be" }
+blinc_animation = { git = "https://github.com/project-blinc/Blinc", rev = "d47854e69a55a0ebba7663dae29012a3511d28be" }
+blinc_core = { git = "https://github.com/project-blinc/Blinc", rev = "d47854e69a55a0ebba7663dae29012a3511d28be" }
+blinc_layout = { git = "https://github.com/project-blinc/Blinc", rev = "d47854e69a55a0ebba7663dae29012a3511d28be" }
+
+[profile.release]
+debug = 1

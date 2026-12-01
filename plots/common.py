@@ -39,7 +39,7 @@ FONTS = ["Libertinus Sans", "DejaVu Sans"]
 # scheme's tone, for text) and a mid tone between them for lines and marks, set so it holds on
 # paper.
 FRAMEWORKS = ["zgui", "gpui-kit", "freya", "vizia", "floem", "iced", "egui", "dioxus", "lorelei",
-              "tauri"]
+              "tauri", "blinc"]
 HUES = [
     ("#92a2d5", "#4a5a8f", 0.3),   # blue
     ("#f5a191", "#a8542f", 0.3),   # orange
@@ -53,6 +53,8 @@ HUES = [
     ("#c9c886", "#76742a", 0.32),  # olive
     # The web stack is the reference beside the native frameworks: it takes the neutral.
     ("#a9a5b0", "#2c2a30", 0.75),  # neutral
+    # A later framework takes a teal after the ten hues before it, so their colors stay put.
+    ("#8fb3a8", "#3f6d63", 0.3),   # teal
 ]
 
 
