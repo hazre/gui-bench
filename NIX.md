@@ -66,3 +66,25 @@ The app runs with `BLINC_KEEP_ALIVE=0`, which the runner sets for it
 (`runner/src/frameworks.rs`). Without it an idle Wayland window presents at the
 refresh rate and never settles, and the measurements that wait for a still
 window time out. The reason and the other workarounds are in `IDIOMS.md`.
+
+## The explorer
+
+The explorer is a Leptos app: cargo-leptos builds the server and the wasm frontend, and needs
+`wasm-bindgen` and `sass` on `PATH` (it does not fetch them here). The pinned nightly comes from
+rustup, which the nix `cargo` is not:
+
+```sh
+nix shell nixpkgs#cargo-leptos nixpkgs#rustup nixpkgs#gcc nixpkgs#binutils \
+          nixpkgs#pkg-config nixpkgs#openssl nixpkgs#zlib nixpkgs#fontconfig \
+          nixpkgs#wasm-bindgen-cli nixpkgs#dart-sass nixpkgs#binaryen \
+  --command bash -c '
+    rustup target add wasm32-unknown-unknown
+    cd explorer && cargo leptos build --release'
+
+cd explorer
+LEPTOS_SITE_ROOT=target/site LEPTOS_SITE_ADDR=127.0.0.1:3080 \
+  ./target/release/explorer-server --results ../results --fonts ../plots/fonts
+```
+
+The plots take a Python with matplotlib; `plots/all.py` writes them into `<run>/plots/` and
+`<run>/summary.csv`.
