@@ -41,6 +41,23 @@ nix shell nixpkgs#rustc nixpkgs#cargo nixpkgs#gcc nixpkgs#binutils \
 `nix build --no-link --print-out-paths nixpkgs#pixman` (and the two others)
 gives the paths for the variables.
 
+`shell.nix` does the same in one step and adds webkitgtk for the Tauri app:
+
+```sh
+nix-shell shell.nix --run 'just build'
+```
+
+Lorelei needs its own nightly (`apps/lorelei` pins none; the upstream revision
+pins `nightly-2026-10-17`, and `bough` uses nightly `TypeId` APIs that neither
+the repository's pin nor the current nightly has):
+
+```sh
+nix-shell shell.nix --run '
+  rustup toolchain install nightly-2026-10-17 --profile minimal
+  cd apps/lorelei &&
+  RUSTC=$(rustup which --toolchain nightly-2026-10-17 rustc) cargo build --release'
+```
+
 ## Run a matrix
 
 fakeland loads `libEGL`/`libGL` through the GLVND loader and Vulkan through the
