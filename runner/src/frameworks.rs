@@ -107,10 +107,20 @@ const DIOXUS: &[(&str, &str)] = &[(
     "list",
     "no virtual list: the app renders the rows of the viewport from the scroll offset",
 )];
-const BLINC: &[(&str, &str)] = &[(
-    "menu",
-    "no anchored menu: the app places a box of items at the spot under the button",
-)];
+const BLINC: &[(&str, &str)] = &[
+    (
+        "menu",
+        "no anchored menu: the app places a box of items at the spot under the button",
+    ),
+    (
+        "switch",
+        "the switch is blinc_cn's (44x24, themed): the app builds the spec's 40x22 track and knob",
+    ),
+    (
+        "rate",
+        "the app asks for AnimationFps::Refresh: the default caps animation frames at an adaptive rate (62 fps here), which reads as 82 missed refreshes at 144 Hz",
+    ),
+];
 
 /// Every known framework and edition.
 pub const ALL: &[Framework] = &[

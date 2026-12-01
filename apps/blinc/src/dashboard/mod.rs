@@ -122,7 +122,7 @@ pub fn app(ctx: &mut WindowedContext, model: &AppModel) -> impl ElementBuilder +
     if ctx.rebuild_count == 0 {
         ctx.add_css(STYLE);
     }
-    live::sync(ctx, model.view);
+    live::init(ctx, model.view);
     let view = model.view;
     div()
         .w(ctx.width)

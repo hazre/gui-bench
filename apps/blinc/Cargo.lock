@@ -469,6 +469,7 @@ dependencies = [
  "blinc_app",
  "blinc_core",
  "blinc_layout",
+ "blinc_platform",
 ]
 
 [[package]]

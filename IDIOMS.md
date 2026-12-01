@@ -58,6 +58,7 @@ Flagged parts carry their name in `run.json`.
 | floem | menu | `menu` | Floem has no styleable menu. The app adds a stack of items with `add_overlay` under the button, as Floem's `Dropdown` does; the declarative `Overlay` view keeps the window from settling at the pinned revision. |
 | floem | spinner | `spinner` | A repeating keyframe animation stops after one pass at the pinned revision. The app turns an angle signal from `exec_after_animation_frame` and paints the square on a `canvas`, since vger draws a rotated rounded rect as its bounding box. |
 | blinc | switch | `switch` | The switch is `blinc_cn::switch` (44x24 at `md`, themed by `CN_STYLES`); the layout crate's `toggle` is a labelled on/off control, not a moving switch. The app builds the spec's 40x22 track and knob. |
+| blinc | frame rate | `rate` | `WindowConfig.animation_fps` defaults to `Adaptive`, which capped animation frames at 62 fps here: a 144 Hz scroll then reads as 82 missed refreshes. The app asks for `AnimationFps::Refresh`, so pacing is measured at the output rate. |
 | dioxus | virtual list | `list` | Dioxus has none. `onscroll` gives the viewport; the component renders the visible rows and 8 more on each side between two spacers. |
 | dioxus | switch, menu | – | Written as on the web: a `button role=switch`, and a conditionally rendered absolute box for the menu. |
 | dioxus | placeholder | – | Blitz does not paint `placeholder`. A span over the input shows it. |
@@ -91,8 +92,18 @@ Flagged parts carry their name in `run.json`.
   book teaches for structural changes.
 - **Blinc, tick callback:** a registered tick callback counts as an active
   animation in the scheduler, so one that is always registered keeps the window
-  painting and it never settles (the click into the search and the scroll back
-  to the top time out). The live tick exists only while the live switch is on.
+  painting and it never settles. The live switch registers the tick through the
+  scheduler handle and removes it again on the way off — no rebuild (see the
+  `set_rebuild` note) and no permanent callback.
+- **Blinc, switch knob:** the knob slides under the pointer while the switch is
+  on, and a handler on the track alone is not enough: the press at the switch's
+  centre lands on the knob and never reaches the track. The switch's click sits
+  on a transparent overlay above the knob.
+- **Blinc, live at 3,000 rows:** the click that turns the spinner off, after the
+  two-second pacing window, does not reach the app under the runner's session
+  (the app's own stderr shows the first press and none of the second); a
+  standalone replay of the same steps delivers both. The cell marks `live`
+  failed and the steps after it do not run.
 - **Blinc, keep-alive:** an idle Wayland window presents at the refresh rate by
   default (`project-blinc/Blinc#75`, the proposal to turn it off is #77). The
   runner launches the app with the framework's `BLINC_KEEP_ALIVE=0`.

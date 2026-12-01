@@ -1,37 +1,48 @@
 //! The live updates: a tick every 100 ms while the switch is on, which the metric cards follow.
 //!
-//! The tick callback exists only while live is on. A registered tick callback counts as an
-//! active animation in Blinc's scheduler, so one that is always registered keeps the window
-//! painting at vsync and the window never settles — the measurements that wait for a still
-//! window (the click into the search, the scroll back to the top) would time out.
+//! The tick callback exists only while live is on, and the switch registers and removes it
+//! directly through the scheduler handle. A registered tick callback counts as an active
+//! animation in Blinc's scheduler, so one that is always registered keeps the window painting
+//! and it never settles. A full rebuild is not an option either: `Signal::set_rebuild` does not
+//! run the UI closure again while the Wayland keep-alive is off, and where it did, rebuilding
+//! the 33,000 elements of the 3,000-row overview takes seconds.
 
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex, OnceLock};
 
-use blinc_animation::TickCallbackId;
+use blinc_animation::{SchedulerHandle, TickCallbackId};
 use blinc_app::windowed::WindowedContext;
 
 use super::spec;
 use super::state::View;
 
+/// The scheduler, once the app has a window.
+static HANDLE: OnceLock<Arc<SchedulerHandle>> = OnceLock::new();
+/// The app state, for the tick callback.
+static VIEW: OnceLock<View> = OnceLock::new();
 /// The registered callback, while live is on.
 static TICK: Mutex<Option<TickCallbackId>> = Mutex::new(None);
 
+/// Remembers the scheduler and the state. Runs on every build; only the first one counts.
+pub fn init(ctx: &mut WindowedContext, view: View) {
+    let _ = HANDLE.set(Arc::new(ctx.animation_handle()));
+    let _ = VIEW.set(view);
+}
+
 /// Registers the tick callback when live turns on and removes it when live turns off.
-pub fn sync(ctx: &mut WindowedContext, view: View) {
-    let want = view.live.get();
+pub fn toggle(on: bool) {
+    let (Some(handle), Some(view)) = (HANDLE.get(), VIEW.get()) else {
+        return;
+    };
     let mut slot = TICK.lock().expect("the tick slot");
-    match (want, *slot) {
-        (true, None) => {
-            let id = ctx
-                .animation_handle()
-                .register_tick_callback(move |dt| advance(view, dt));
-            *slot = id;
+    if on && slot.is_none() {
+        let view = *view;
+        if let Some(id) = handle.register_tick_callback(move |dt| advance(view, dt)) {
+            *slot = Some(id);
         }
-        (false, Some(id)) => {
-            ctx.animation_handle().remove_tick_callback(id);
-            *slot = None;
+    } else if !on {
+        if let Some(id) = slot.take() {
+            handle.remove_tick_callback(id);
         }
-        _ => {}
     }
 }
 

@@ -54,7 +54,12 @@ pub fn topbar(view: View, title: &Computed<String>, search: &SharedTextInputStat
                 .absolute()
                 .left(spec::LIVE_X - spec::SIDEBAR_WIDTH)
                 .top(spec::LIVE_Y)
-                .child(super::switch::switch_rebuild(v.live)),
+                .w(spec::SWITCH_WIDTH)
+                .h(spec::SWITCH_HEIGHT)
+                .child(super::switch::switch_with(
+                        v.live,
+                        Some(std::sync::Arc::new(super::live::toggle)),
+                    )),
         )
         .child(
             div()

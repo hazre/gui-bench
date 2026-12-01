@@ -8,6 +8,7 @@ mod dashboard;
 
 use blinc_app::prelude::*;
 use blinc_app::windowed::WindowedApp;
+use blinc_platform::AnimationFps;
 
 use crate::cli::Scenario;
 use crate::dashboard::{AppModel, ListModel, spec};
@@ -22,6 +23,7 @@ fn main() -> Result<()> {
         height: spec::WINDOW.1 as u32,
         decorations: false,
         resizable: true,
+        animation_fps: AnimationFps::Refresh,
         ..Default::default()
     };
     match scenario {

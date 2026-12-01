@@ -16,6 +16,7 @@ blinc_app = { git = "https://github.com/project-blinc/Blinc", rev = "d47854e69a5
 blinc_animation = { git = "https://github.com/project-blinc/Blinc", rev = "d47854e69a55a0ebba7663dae29012a3511d28be" }
 blinc_core = { git = "https://github.com/project-blinc/Blinc", rev = "d47854e69a55a0ebba7663dae29012a3511d28be" }
 blinc_layout = { git = "https://github.com/project-blinc/Blinc", rev = "d47854e69a55a0ebba7663dae29012a3511d28be" }
+blinc_platform = { git = "https://github.com/project-blinc/Blinc", rev = "d47854e69a55a0ebba7663dae29012a3511d28be" }
 
 [profile.release]
 debug = 1
